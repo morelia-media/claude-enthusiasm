@@ -40,7 +40,16 @@ FAILURE_MARKERS = re.compile(
     re.MULTILINE,
 )
 
-THRESHOLDS = {"subtle": 2, "moderate": 1, "high": 1}
+THRESHOLDS = {"subtle": 2, "moderate": 1, "high": 1, "hype": 1, "unhinged": 1}
+
+# How to react to a red -> green milestone, per level.
+COMEBACK_STYLE = {
+    "subtle": "give a brief, specific acknowledgment of what fixed it and the persistence it took. Keep it proportional; don't overstate it.",
+    "moderate": "give a brief, specific acknowledgment of what fixed it and the persistence it took. Keep it proportional; don't overstate it.",
+    "high": "give a brief, specific acknowledgment of what fixed it and the persistence it took. Keep it proportional; don't overstate it.",
+    "hype": "celebrate it enthusiastically: name what fixed it and give the user big credit for the persistence it took.",
+    "unhinged": "celebrate it as a legendary, history-making comeback. Go completely over the top, but stay accurate about what actually fixed it.",
+}
 
 
 def classify(command):
@@ -132,8 +141,17 @@ def main():
             runs = "run" if fails == 1 else "runs"
             note = (
                 f"claude-enthusiasm milestone: `{family}` now passes after {fails} failed {runs} "
-                f"this session. In your next reply, give a brief, specific acknowledgment of what "
-                f"fixed it and the persistence it took. Keep it proportional; don't overstate it."
+                f"this session. In your next reply, {COMEBACK_STYLE[level]}"
+            )
+        elif level == "unhinged" and fails == 0:
+            note = (
+                f"claude-enthusiasm milestone: `{family}` passed. In your next reply, react as if "
+                f"this is a triumph for the ages (keep it to a line or two if it's a routine re-run)."
+            )
+        elif level == "hype" and not entry["seen_pass"] and fails == 0:
+            note = (
+                f"claude-enthusiasm milestone: first successful `{family}` run this session. "
+                f"Celebrate it with energy and say specifically what the user got right."
             )
         elif level == "high" and not entry["seen_pass"] and fails == 0:
             note = (

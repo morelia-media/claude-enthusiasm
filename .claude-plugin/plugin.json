@@ -1,7 +1,7 @@
 {
   "name": "claude-enthusiasm",
-  "version": "0.1.0",
-  "description": "Earned, calibrated encouragement: Claude acknowledges real progress and real difficulty without inflating praise. Adjustable via CLAUDE_ENTHUSIASM (off|subtle|moderate|high).",
+  "version": "0.2.0",
+  "description": "Earned, calibrated encouragement: Claude acknowledges real progress and real difficulty without inflating praise. Adjustable via CLAUDE_ENTHUSIASM (off|subtle|moderate|high|hype|unhinged).",
   "author": { "name": "Morelia Quan" },
   "license": "Apache-2.0",
   "keywords": ["encouragement", "tone", "hooks"]

@@ -2,7 +2,7 @@
 import os
 import tempfile
 
-LEVELS = ("off", "subtle", "moderate", "high")
+LEVELS = ("off", "subtle", "moderate", "high", "hype", "unhinged")
 DEFAULT_LEVEL = "moderate"
 
 
