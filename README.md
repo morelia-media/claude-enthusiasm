@@ -1,0 +1,2 @@
+# claude-enthusiasm
+encouragement
