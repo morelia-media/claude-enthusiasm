@@ -26,7 +26,7 @@ It runs automatically. There are no commands to remember.
 claude --plugin-dir /path/to/claude-enthusiasm
 
 # or install from this repo as a marketplace
-/plugin marketplace add <github-user>/claude-enthusiasm
+/plugin marketplace add morelia-media/claude-enthusiasm
 /plugin install claude-enthusiasm@claude-enthusiasm
 ```
 
