@@ -1,0 +1,11 @@
+{
+  "name": "claude-enthusiasm",
+  "owner": { "name": "Morelia Quan" },
+  "plugins": [
+    {
+      "name": "claude-enthusiasm",
+      "source": "./",
+      "description": "Earned, calibrated encouragement for Claude Code."
+    }
+  ]
+}
